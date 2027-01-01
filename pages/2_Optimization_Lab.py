@@ -34,7 +34,7 @@ try:
     optimized_returns = calculate_portfolio_returns(returns, optimized_weights)
     equal_metrics = calculate_metrics(equal_returns).iloc[0]
     optimized_metrics = calculate_metrics(optimized_returns).iloc[0]
-except (ValueError, TypeError, RuntimeError) as exc:
+except (ImportError, ValueError, TypeError, RuntimeError) as exc:
     st.error(f"Could not run the demonstration: {exc}")
     st.stop()
 
