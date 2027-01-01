@@ -333,3 +333,22 @@ ones in `.claude/settings.local.json` keeps a review from stalling halfway:
   from cached hourly bars (observed ≈1.55% on this account). It is shown for
   awareness — don't subtract it from P&L a second time.
 - Nothing here is investment or tax advice.
+
+
+## Educational portfolio analysis page
+
+The separate **Portfolio Analysis Lab** page under Streamlit's multipage navigation
+uses deterministic synthetic price histories to demonstrate returns, volatility,
+drawdowns, Sharpe/Sortino ratios, historical VaR/CVaR, and correlation. Its
+hypothetical allocation controls apply static weights to the synthetic series.
+It is independent of the journal database and does not connect to brokerage
+accounts, import account statements, forecast returns, or place orders.
+
+Run it with the same command:
+
+```bash
+streamlit run dashboard.py
+```
+
+Select **Portfolio Analysis Lab** in the Streamlit page navigation. The existing
+trade journal remains unchanged and continues to use its own local journal data.
