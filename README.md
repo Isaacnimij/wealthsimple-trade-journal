@@ -333,3 +333,20 @@ ones in `.claude/settings.local.json` keeps a review from stalling halfway:
   from cached hourly bars (observed ≈1.55% on this account). It is shown for
   awareness — don't subtract it from P&L a second time.
 - Nothing here is investment or tax advice.
+
+
+## Educational portfolio analysis page
+
+The separate **Portfolio Analysis Lab** page under Streamlit's multipage navigation demonstrates returns, volatility, drawdowns, Sharpe/Sortino ratios, historical VaR/CVaR, and correlation using deterministic synthetic price histories. It works without an account, credentials, or a market-data API.
+
+The page is independent of the trade journal database and does not connect to brokerage accounts, import account statements, forecast returns, or place orders. It uses fictional assets and static hypothetical weights.
+
+Run it with the same command:
+
+```bash
+streamlit run dashboard.py
+```
+
+Select **Portfolio Analysis Lab** in Streamlit's page navigation. The existing trade journal remains separate and unchanged.
+
+Assumptions and limitations: simple returns, 252 periods per year, static weights, and no fees, taxes, slippage, cash flows, or rebalancing. Historical results are descriptive, not forecasts or investment advice.
