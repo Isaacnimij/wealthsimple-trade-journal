@@ -18,8 +18,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install test dependencies
-        run: python -m pip install --upgrade pip pandas numpy pytest
+        run: python -m pip install --upgrade pip pandas numpy pytest && python -m pip install -r requirements-optimization.txt
       - name: Run portfolio analytics tests
-        run: python -m pytest -q tests/test_portfolio_analytics.py
+        run: python -m pytest -q tests/test_portfolio_analytics.py tests/test_portfolio_optimization.py
       - name: Check Streamlit page syntax
         run: python -m compileall -q pages
