@@ -350,3 +350,17 @@ streamlit run dashboard.py
 Select **Portfolio Analysis Lab** in Streamlit's page navigation. The existing trade journal remains separate and unchanged.
 
 Assumptions and limitations: simple returns, 252 periods per year, static weights, and no fees, taxes, slippage, cash flows, or rebalancing. Historical results are descriptive, not forecasts or investment advice.
+
+
+## Optional optimization lab
+
+The **Optimization Lab** page demonstrates a long-only minimum-volatility optimization on the same fictional synthetic assets. It uses PyPortfolioOpt with a Ledoit-Wolf covariance estimate and compares the resulting historical sample statistics with an equal-weight baseline. It is an educational method comparison, not a forecast or investment recommendation.
+
+Install the optional dependency before running the lab:
+
+```bash
+python -m pip install -r requirements-optimization.txt
+streamlit run dashboard.py
+```
+
+The core journal and Portfolio Analysis Lab do not require this optional package. The optimization page does not connect to accounts, ingest brokerage records, or execute transactions.
