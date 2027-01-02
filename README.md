@@ -364,3 +364,16 @@ streamlit run dashboard.py
 ```
 
 The core journal and Portfolio Analysis Lab do not require this optional package. The optimization page does not connect to accounts, ingest brokerage records, or execute transactions.
+
+
+## Out-of-sample validation lab
+
+The **Out-of-Sample Validation Lab** estimates minimum-volatility weights using only an earlier training window, then compares those fixed weights with equal weighting on a later held-out period. The first held-out return begins at the final training close, and the optimizer never receives test-period prices.
+
+Run the app with the same command:
+
+```bash
+streamlit run dashboard.py
+```
+
+This page uses the same deterministic fictional data and optional PyPortfolioOpt dependency as the Optimization Lab. It is an educational example of chronological validation, not a forecast or investment recommendation.
