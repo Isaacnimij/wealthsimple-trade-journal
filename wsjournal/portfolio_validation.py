@@ -17,20 +17,29 @@ def out_of_sample_comparison(
 ) -> dict[str, pd.DataFrame | dict[str, float] | pd.Timestamp]:
     """Fit weights on an early price window and evaluate them on later returns.
 
-    The first held-out return includes the move from the final training close
-    to the first test close. Test prices are never passed to the optimizer.
+    Input rows are sorted chronologically before splitting. The first held-out
+    return includes the move from the final training close to the first test
+    close. Test prices are never passed to the optimizer.
     """
+    if not isinstance(prices, pd.DataFrame):
+        raise TypeError("prices must be a pandas DataFrame")
     if not 0.5 <= train_fraction <= 0.9:
         raise ValueError("train_fraction must be between 0.5 and 0.9")
+    if not prices.index.is_unique:
+        raise ValueError("price dates must be unique")
 
-    split = int(len(prices) * train_fraction)
-    if split < 30 or len(prices) - split < 2:
+    clean = prices.apply(pd.to_numeric, errors="coerce")
+    clean = clean.replace([float("inf"), float("-inf")], float("nan"))
+    clean = clean.dropna(how="any").sort_index()
+    all_returns = calculate_returns(clean)
+
+    split = int(len(clean) * train_fraction)
+    if split < 30 or len(clean) - split < 2:
         raise ValueError("need at least 30 training prices and 2 test prices")
 
-    train_prices = prices.iloc[:split]
-    split_date = prices.index[split]
-    all_returns = calculate_returns(prices)
-    test_returns = all_returns.loc[all_returns.index >= split_date].dropna(how="any")
+    train_prices = clean.iloc[:split]
+    split_date = clean.index[split]
+    test_returns = all_returns.loc[all_returns.index >= split_date]
     if len(test_returns) < 2:
         raise ValueError("need at least 2 complete held-out return observations")
 
