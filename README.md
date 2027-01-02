@@ -377,3 +377,7 @@ streamlit run dashboard.py
 ```
 
 This page uses the same deterministic fictional data and optional PyPortfolioOpt dependency as the Optimization Lab. It is an educational example of chronological validation, not a forecast or investment recommendation.
+
+## Stress testing and sensitivity lab
+
+The **Stress Testing & Sensitivity Lab** applies explicit hypothetical one-period shocks to fictional asset weights and shows how optimized weights change when the training-window length changes. The scenarios are simple arithmetic illustrations, not forecasts. They omit liquidity, taxes, transaction costs, and market feedback.
